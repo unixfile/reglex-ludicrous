@@ -1,0 +1,7 @@
+// Package autohotkey has the lexer of chroma's autohotkey as machine code.
+package autohotkey
+
+import "github.com/unixfile/reglex-ludicrous/internal/lud"
+
+// Lexer is loaded when it lexes its first text.
+var Lexer = lud.Register(21, image)

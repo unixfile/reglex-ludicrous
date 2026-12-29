@@ -1,0 +1,6 @@
+package genshi_html
+
+import _ "embed"
+
+//go:embed image
+var image string
