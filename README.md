@@ -2,7 +2,7 @@
 
 320 of the lexers of [chroma](https://github.com/alecthomas/chroma) as ready-made machine code. The Linux kernel becomes coloured HTML in 1.5 seconds on a 2024 laptop with the files in memory, and chroma takes 91.
 
-Most programs don't need this, since a program with all of them is 152 MB. It is for a server that colours code of any language all day. As Go code, in [reglex-go](https://github.com/unixfile/reglex-go), all the lexers take minutes to compile and the program is twice as large.
+Most programs don't need this, since a program with all of them is 160 MB. It is for a server that colours code of any language all day. As Go code, in [reglex-go](https://github.com/unixfile/reglex-go), all the lexers take minutes to compile and the program is twice as large.
 
 There is nothing to compile: no C compiler, no cgo and no slow first build. `go get` is all it takes.
 
@@ -40,7 +40,7 @@ This is also the fastest way. A span is a type with a start and an end in `src`.
 
 ## What it costs
 
-Size. A program with every lexer is 152 MB, against 8 MB with chroma's. One language takes from 61 kB to 3.2 MB, eg 165 kB for JSON and 3.2 MB for CSS. `go get` downloads 44 MB.
+Size. A program with every lexer is 160 MB, against 8 MB with chroma's. One language takes from 61 kB to 3.2 MB, eg 165 kB for JSON and 3.2 MB for CSS. `go get` downloads 44 MB.
 
 The first build of a program with every lexer takes 3.7 seconds on the same laptop from an empty build cache, Go's standard library included. After a change it takes 0.4 seconds.
 
