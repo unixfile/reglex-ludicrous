@@ -8,5 +8,5 @@ github.com/dlclark/regexp2/v2 v2.10.1 h1:OfLIsGwI1ROq2rHdukCvJzojKjWiEIawRTr5Hqd
 github.com/dlclark/regexp2/v2 v2.10.1/go.mod h1:avUrQvPaLz2DrFNHJF0taWAFFX2C1GMSSoeiqFjcBmU=
 github.com/hexops/gotextdiff v1.0.3 h1:gitA9+qJrrTCsiCl7+kh75nPqQt1cx4ZkudSTLoUqJM=
 github.com/hexops/gotextdiff v1.0.3/go.mod h1:pSWU5MAI3yDq+fZBTazCSJysOMbxWL1BSow5/V2vxeg=
-github.com/unixfile/reglex v0.3.0 h1:GD2QaCwGUge6HbRWn1VhTXGO3P3I+5yreK2Ea2gHteU=
-github.com/unixfile/reglex v0.3.0/go.mod h1:2+fztpwvqmilEHgm2Xqo8zYZzJHc+p8kgXDgE6WiUAA=
+github.com/unixfile/reglex v0.4.0 h1:5MlMRphyRIT9+xALrKIvlN/vRSXGO6wpAbaol4cLEZQ=
+github.com/unixfile/reglex v0.4.0/go.mod h1:2+fztpwvqmilEHgm2Xqo8zYZzJHc+p8kgXDgE6WiUAA=

@@ -80,10 +80,13 @@ func cstring(p *byte) string {
 	return unsafe.String(p, n)
 }
 
+// decoded gives the name that the C wrote as s, with a NUL in it as C0 80.
+func decoded(s string) string { return strings.ReplaceAll(s, "\xc0\x80", "\x00") }
+
 // look asks Find about s and remembers the answer.
 func look(s string) error {
 	n := name{unsafe.StringData(s + "\x00"), 0, 0}
-	if l, chroma := Find(s); l != nil {
+	if l, chroma := Find(decoded(s)); l != nil {
 		if err := l.Load(); err != nil {
 			return err
 		}
@@ -261,7 +264,7 @@ func (l *Lexer) append(out []Span, text string, plain bool) ([]Span, error) {
 				if len(theirs) == blocksOf || Block == nil {
 					return out, Chroma
 				}
-				v := Block(strings.Clone(cstring(c.asked)), string(unsafe.Slice(c.block, c.nblock)), c.nested != 0)
+				v := Block(decoded(strings.Clone(cstring(c.asked))), string(unsafe.Slice(c.block, c.nblock)), c.nested != 0)
 				if len(v) == 0 {
 					return out, Chroma
 				}

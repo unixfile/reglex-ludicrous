@@ -30,7 +30,7 @@ src, spans, err := json.Lexer.SpansAppend(nil, text)
 page := html.AppendSpans(nil, src, spans)
 ```
 
-This is also the fastest way. A span is a type with a start and an end in `src`, and the list can be used again for the next text. `rt/html` writes HTML from it, and `rt/tty` colours for a terminal. A language that calls others, eg HTML with CSS and JavaScript, needs their packages imported too.
+This is also the fastest way. A span is a type with a start and an end in `src`. `src` is the text with `\n` as its line ends, so take the text of a span from `src` and not from `text`. The list can be used again for the next text. `rt/html` turns the list into HTML, and `rt/tty` turns it into coloured text for a terminal. A language that calls others, eg HTML with CSS and JavaScript, needs their packages imported too.
 
 ## Where it runs
 

@@ -119,6 +119,24 @@ func TestFirst(t *testing.T) {
 	}
 }
 
+// TestNamesNUL compares texts that name a lexer with a NUL in the name: chroma
+// finds one for the ending of a file name alone.
+func TestNamesNUL(t *testing.T) {
+	texts := map[string]string{"svelte": "<script lang=\"typescript\x00\">y:A</script>"}
+	for _, name := range []string{"json", "json\x00", "JSON\x00", "\x00json", "x\x00.json", "x\x00.JSON"} {
+		texts["org"] += "#+begin_src " + name + "\n[1, 2]\n#+end_src\n"
+	}
+	for name, text := range texts {
+		want, err := merged(theirs.Get(name), text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := merged(Get(name), text); err != nil || !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: got %q, %v, want %q", name, got, err, want)
+		}
+	}
+}
+
 // TestNames compares texts that name lexers in every way chroma knows: by
 // file name and ending, those that only chroma has, and more unknown ones than
 // are looked up for one text.
